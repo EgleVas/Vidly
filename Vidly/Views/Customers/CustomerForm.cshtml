@@ -1,0 +1,56 @@
+﻿@using System.Web.Mvc.Html
+@model Vidly.ViewModels.CustomerFormViewModel
+
+@{
+    ViewBag.Title = (Model.Customer.Id != 0) ? "Edit Customer" : "New Customer";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>@ViewBag.Title</h2>
+
+@using (Html.BeginForm("Save", "Customers"))
+{
+    @Html.ValidationSummary(true, "Please fix the following errors.")
+    <div class="form-group">
+        @Html.LabelFor(c => c.Customer.Name)
+        @Html.TextBoxFor(c => c.Customer.Name, new { @class = "form-control" })
+        @Html.ValidationMessageFor(c => c.Customer.Name)
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(c => c.Customer.MembershipTypeId)
+        @Html.DropDownListFor(c => c.Customer.MembershipTypeId, 
+            new SelectList(Model.MembershipTypes, "Id", "Name"), 
+            (Model.Customer.Id != 0) ? "" : "Select Membership Type", 
+            new { @class = "form-control" })
+        @Html.ValidationMessageFor(c => c.Customer.MembershipTypeId)
+    </div>
+    <div class="form-group">
+        @*<label for="BirthdayDate">Date of Birth</label>                   -- this work without adding [Display(Name = "Date of Birth")] in Customer.cs *@       
+        @*<label for="@nameof(Model.BirthdayDate)">Date of Birth</label>    -- this work without adding [Display(Name = "Date of Birth")] in Customer.cs *@
+        @*@Html.LabelFor(m => m.Customer.BirthdayDate, "Date of Birth")     -- this work without adding [Display(Name = "Date of Birth")] in Customer.cs *@
+        @Html.LabelFor(c => c.Customer.BirthdayDate)   @* -- this works with adding [Display(Name = "Date of Birth")] in Customer.cs *@
+        @*@if (Model.Customer.BirthdayDate != null)
+        {
+            @Html.TextBoxFor(c => c.Customer.BirthdayDate, new { Value = Model.Customer.BirthdayDate.Value.ToString("d MMM yyyy", new CultureInfo("en-US")), @class = "form-control" })
+        }
+        else
+        {
+            @Html.TextBoxFor(c => c.Customer.BirthdayDate, new { @class = "form-control" })
+        }*@
+        @Html.TextBoxFor(c => c.Customer.BirthdayDate, "{0:d MMM yyyy}", new { @class = "form-control" })
+        @Html.ValidationMessageFor(c => c.Customer.BirthdayDate)
+    </div>
+    <div class="checkbox">
+        <label>
+            @Html.CheckBoxFor(c => c.Customer.IsSubscribedToNewsletter) Subscribed to a Newsletter?
+        </label>
+    </div>
+    @Html.HiddenFor(c => c.Customer.Id)
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-primary">Save</button>
+}
+
+@section scripts
+{
+    @Scripts.Render("~/bundles/jqueryval")
+}

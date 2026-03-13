@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DdlMappings">
+    <mapping uuid="b298bf7b-4f7b-4212-9077-6531249a8ecc" name="DefaultConnection Mapping">
+      <data-sources db="34791ab1-8018-4cb4-91aa-5bc28b699f2b" ddl="532d6c11-6f7e-4e60-a632-9e40ca816b48" />
+      <scope>
+        <node kind="database">
+          <name qname="@" />
+          <name qname="aspnet-Vidly-20221010124643" />
+        </node>
+      </scope>
+    </mapping>
+    <mapping uuid="ec25e0b1-89b8-41b6-b232-72b829fef017" name="DefaultConnection (DDL) Mapping">
+      <data-sources ddl="032e7b78-ef30-4b5c-a3de-38b2a3c38a8a" />
+      <scope>
+        <node kind="database" qname="@" />
+      </scope>
+    </mapping>
+  </component>
+</project>
